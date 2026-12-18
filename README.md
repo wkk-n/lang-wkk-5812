@@ -1,0 +1,16 @@
+# 일상회화 반복학습 (한·중·일·영·베)
+
+한국어·중국어·일본어·영어·베트남어 일상회화 문장을 반복해서 듣는 학습 웹앱입니다. 개인 학습용입니다.
+
+- `index.html` : 앱 화면 전체
+- `audio/` : 문장별 합성 음성 (mp3)
+
+문장은 직접 작성한 예문이며, 한국어·일본어·영어·베트남어 번역과 한글 발음 표기는 검수가 필요합니다.
+
+## 출처·라이선스
+
+- 영어·중국어·일본어 음성: Kokoro-82M (hexgrad, Apache-2.0)
+- 베트남어 음성: Piper vi_VN-vais1000 (rhasspy / OHF-Voice, MIT), 원본 음성 데이터 VAIS-1000 (CC BY 4.0)
+- HSK 3.0 단어 목록: ivankra/hsk30 (MIT). 원자료는 중국 교육부 공표 자료이며, 해당 저장소가 elkmovie/hsk30, shawkynasr/HSK-official-Query-System(MIT)에서 가져온 것입니다.
+- 단어 빈도 순서: wordfreq (Robyn Speer)
+- 음성 파일은 위 모델로 만든 합성 음성입니다.
