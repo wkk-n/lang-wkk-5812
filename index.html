@@ -1640,8 +1640,8 @@ function mediaSync(){
   if(!d){AndroidMedia.update('','',false);return;}
   const l=L.find(x=>x.k===R.lang);
   const title=String(d[l.i]||'');
-  const sub=(l.r&&d[l.r]?d[l.r]+' · ':'')+d[1];/* 잠금화면: 배우는 언어 + 한국어 뜻만(일·영·베트남어 번역은 제외) */
-  AndroidMedia.update(title,sub+'  ('+(R.pos+1)+'/'+R.list.length+')',!!R.on);
+  const sub=[(l.r&&d[l.r])||'',d[1],(R.pos+1)+' / '+R.list.length].join('\n');/* 잠금화면 카드: 배우는 언어 큰 글자 + 읽기 + 한국어 뜻 */
+  AndroidMedia.update(title,sub,!!R.on);
   keepAlive(!!R.on);
  }catch(e){}
 }
