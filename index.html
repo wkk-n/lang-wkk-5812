@@ -292,7 +292,7 @@ const LVD={beg:'인사, 자기소개, 식사, 길 묻기 같은 아주 기본적
 const EXD={
  hsk:{name:'HSK (중국어)',lang:'zh',lv:{beg:'HSK 1급',ele:'HSK 2급 ~ 3급',mid:'HSK 4급',adv:'HSK 5급 ~ 6급'}},
  jlpt:{name:'JLPT (일본어)',lang:'ja',lv:{beg:'JLPT N5',ele:'JLPT N4',mid:'JLPT N3',adv:'JLPT N2 ~ N1'}},
- en:{name:'영어',lang:'en',lv:{beg:'CEFR A1 (TOEIC 듣기 60점, 읽기 60점 이상)',ele:'CEFR A2 (TOEIC 듣기 110점, 읽기 115점 이상)',mid:'CEFR B1 (TOEIC 듣기 275점, 읽기 275점 이상)',adv:'CEFR B2 이상 (TOEIC 듣기 400점, 읽기 385점 이상부터)'}},
+ en:{name:'영어 (TOEFL · IELTS)',lang:'en',lv:{beg:'CEFR A1 (TOEFL 1점 ~ 1.5점)',ele:'CEFR A2 (TOEFL 2점 ~ 2.5점)',mid:'CEFR B1 (TOEFL 3점 ~ 3.5점, IELTS 4점 ~ 5점)',adv:'CEFR B2 이상 (TOEFL 4점 이상, IELTS 5.5점 이상)'}},
  vi:{name:'베트남어',lang:'vi',lv:{beg:'외국인용 베트남어 능력 틀 1단계 (CEFR A1에 해당)',ele:'2단계 (A2에 해당)',mid:'3단계 (B1에 해당)',adv:'4단계 ~ 6단계 (B2 ~ C2에 해당)'}}
 };
 const HSKMAP={1:'beg',2:'ele',3:'ele',4:'mid',5:'adv',6:'adv'};
@@ -534,7 +534,7 @@ function renderHome(){
    return `<button class="lvc ${on?'':'off'}" data-lvl="${k}"><span class="lvn">${n}</span><span class="lvd">${sub}</span><span class="lvk">${kk}</span></button>`;
   }).join('');
   if(S.kind==='cert'){
-   h+=`<div class="hint">${S.exam==='hsk'?'HSK 3.0 단어 급수표로 단어와 문장을 나눴어요. 공식 급수는 1~3급 초급, 4~6급 중급, 7~9급 고급이고, 위 네 단계 묶음은 제가 나눈 거예요.':S.exam==='en'?'TOEIC 점수는 ETS가 공개한 듣기·읽기 영역별 최소 점수예요.':S.exam==='vi'?'베트남 교육훈련부가 정한 외국인용 6단계 능력 틀 기준이에요.':'JLPT 급수 기준은 아직 준비 중이에요.'} 아직 내용이 없는 시험과 단계는 "준비 중"이에요.</div>`;
+   h+=`<div class="hint">${S.exam==='hsk'?'HSK 3.0 단어 급수표로 단어와 문장을 나눴어요. 공식 급수는 1~3급 초급, 4~6급 중급, 7~9급 고급이고, 위 네 단계 묶음은 제가 나눈 거예요.':S.exam==='en'?'TOEFL은 2026년 1월부터 쓰는 1~6점 척도(0.5점 단위) 기준이에요. IELTS는 공식 도표가 B1(4점)부터 나와서 그 아래 단계에는 점수를 적지 않았어요. 점수와 CEFR 대응은 대략적인 기준이에요.':S.exam==='vi'?'베트남 교육훈련부가 정한 외국인용 6단계 능력 틀 기준이에요.':'JLPT 급수 기준은 아직 준비 중이에요.'} 아직 내용이 없는 시험과 단계는 "준비 중"이에요.</div>`;
   }
  }else{
   const rg=EXD[S.exam].lv[S.level].split(' (')[0];
@@ -784,7 +784,7 @@ const LIC=`<h2>출처 · 라이선스</h2>
 <li>영어·중국어·일본어 음성: Kokoro-82M (hexgrad, Apache-2.0)</li>
 <li>베트남어 음성: Piper vi_VN-vais1000 (rhasspy/OHF-Voice, MIT), 원본 음성 데이터 VAIS-1000 (CC BY 4.0)</li>
 <li>HSK 3.0 단어 목록: ivankra/hsk30 (MIT). 원자료는 중국 교육부 공표 자료이며, 이 저장소가 elkmovie/hsk30, shawkynasr/HSK-official-Query-System(MIT)에서 가져온 것이에요.</li>
-<li>시험 급수 참고: 영어는 ETS가 공개한 TOEIC 듣기·읽기와 CEFR 대응표, 베트남어는 베트남 교육훈련부 통지 17/2015/TT-BGDĐT(외국인용 베트남어 능력 틀), 중국어는 HSK 3.0 단어 급수표(ivankra/hsk30)</li>
+<li>시험 급수 참고: 영어는 ETS의 TOEFL iBT 1~6점 척도와 CEFR 대응표, IELTS 공식 CEFR 비교 도표, 베트남어는 베트남 교육훈련부 통지 17/2015/TT-BGDĐT(외국인용 베트남어 능력 틀), 중국어는 HSK 3.0 단어 급수표(ivankra/hsk30)</li>
 <li>단어 빈도 순서와 병음 자동완성 후보 단어: wordfreq (Robyn Speer, 소프트웨어 Apache-2.0, 데이터 CC BY-SA 4.0)</li>
 <li>글자별 병음: pypinyin (MIT), 번체자 제외: OpenCC (Apache-2.0)</li>
 <li>음성 파일은 위 모델로 만든 합성 음성이에요.</li>
